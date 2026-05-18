@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bright Ceylon Dairies | Karamea's Friendly Corner Store</title>
+  <meta name="description" content="Bright Ceylon Dairies — Karamea's go-to dairy and convenience store. Fresh produce, groceries, chilled drinks, and a warm welcome, every single day." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --primary:     #0d3b38;
+      --primary-mid: #155249;
+      --primary-light:#1d6b5e;
+      --accent:      #f0c040;
+      --accent-dark: #d4a827;
+      --off-white:   #f7f5f0;
+      --warm-grey:   #f0ece4;
+      --text-dark:   #1a1a1a;
+      --text-mid:    #3d3d3d;
+      --text-light:  #ffffff;
+      --card-bg:     #ffffff;
+      --shadow-sm:   0 2px 12px rgba(13,59,56,0.08);
+      --shadow-md:   0 8px 32px rgba(13,59,56,0.14);
+      --shadow-lg:   0 20px 60px rgba(13,59,56,0.18);
+      --radius:      14px;
+      --radius-lg:   22px;
+      --transition:  0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── Utility ─── */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      outline: none;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--primary);
+    }
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(240,192,64,0.38);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .section-label {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-title.light {
+      color: #ffffff;
+    }
+
+    /* ─── Animation Classes ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 0;
+      z-index: 1000;
+      background: var(--primary);
+      border-bottom: 2px solid rgba(240,192,64,0.2);
+      transition: box-shadow 0.3s ease;
+    }
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(13,59,56,0.35);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--primary) !important;
+      font-weight: 700 !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      transition: var(--transition);
+    }
+    .nav-cta:hover {
+      background: var(--accent-dark) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(240,192,64,0.35);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1604754742629-3e5728249d73?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 8s ease;
+    }
+    #hero.loaded .hero-bg {
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13,59,56,0.82) 0%,
+        rgba(13,59,56,0.55) 60%,
+        rgba(8,35,32,0.7) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 0 2rem;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(240,192,64,0.18);
+      border: 1px solid rgba(240,192,64,0.45);
+      color: var(--accent);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      color: #ffffff;
+      font-weight: 900;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: rgba(255,255,255,0.88);
+      font-weight: 400;
+      margin-bottom: 2.5rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(240,192,64,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+
+    /* ─── WELCOME ─── */
+    #welcome {
+      padding: 100px 0 90px;
+      background: var(--off-white);
+    }
+
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .welcome-text .section-label { margin-bottom: 1rem; }
+
+    .welcome-text p {
+      color: var(--text-mid);
+      font-size: 1.08rem;
+      margin-top: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .welcome-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-value {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.82rem;
+      color: #888;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .welcome-image-wrap {
+      position: relative;
+    }
+    .welcome-image-wrap img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+    .welcome-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--accent);
+      color: var(--primary);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      line-height: 1.4;
+    }
+
+    /* ─── STOCK / CATEGORIES ─── */
+    #stock {
+      padding: 100px 0;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    #stock::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: var(--off-white);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+    #stock::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: var(--warm-grey);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .stock-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .stock-header .section-label {
+      color: var(--accent);
+    }
+
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stock-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(240,192,64,0.15);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .stock-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(240,192,64,0.5);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    .stock-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .stock-card h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+    .stock-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.65;
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      padding: 100px 0;
+      background: var(--warm-grey);
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,59,56,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.25rem;
+    }
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+    .gallery-item-overlay span {
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      padding: 100px 0;
+      background: var(--off-white);
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .reviews-rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .reviews-stars {
+      color: var(--accent);
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+    .reviews-score {
+      font-family: 'Nunito', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .reviews-count {
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(13,59,56,0.06);
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+      border-color: rgba(240,192,64,0.3);
+    }
+
+    .review-stars {
+      color: var(--accent);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      font-size: 0.97rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .review-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .review-meta {
+      font-size: 0.78rem;
+      color: #aaa;
+    }
+    .google-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: #999;
+    }
+
+    /* ─── CONTACT / FIND US ─── */
+    #contact {
+      padding: 100px 0;
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: var(--off-white);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info .section-label {
+      color: var(--accent);
+    }
+    .contact-info h2 {
+      color: #fff;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      margin-bottom: 1.25rem;
+    }
+    .contact-info p {
+      color: rgba(255,255,255,0.72);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-detail-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(240,192,64,0.15);
+      border: 1px solid rgba(240,192,64,0.3);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-content strong {
+      display: block;
+      color: #fff;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+    .contact-detail-content span {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.9rem;
+    }
+
+    .hours-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(240,192,64,0.2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .hours-title {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row strong { color: #fff; font-weight: 600; }
+    .hours-open { color: var(--accent); font-weight: 600; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .contact-form-wrap h3 {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-form-wrap p {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+    .form-group select {
+      color: rgba(255,255,255,0.55);
+    }
+    .form-group select option {
+      background: var(--primary);
+      color: #fff;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.1);
+      box-shadow: 0 0 0 3px rgba(240,192,64,0.15);
+    }
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+    .form-submit {
+      background: var(--accent);
+      color: var(--primary);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+    }
+    .form-submit:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(240,192,64,0.35);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #071f1d;
+      color: rgba(255,255,255,0.55);
+      padding: 3rem 0 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .welcome-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .stock-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:last-child { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--primary);
+        padding: 1.5rem;
+        gap: 1.25rem;
+        border-top: 1px solid rgba(240,192,64,0.15);
+      }
+      .hero-title { font-size: 2.6rem; }
+      .stock-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item { display: block !important; }
+      .form-row { grid-template-columns: 1fr; }
+      .welcome-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .welcome-badge { left: 0.5rem; bottom: -1rem; font-size: 0.8rem; }
+      .welcome-image-wrap img { height: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Bright <span>Ceylon</span> Dairies</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#welcome">About</a></li>
+        <li><a href="#stock">What We Stock</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+      </ul>
+      <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Open Every Day · Karamea, West Coast</div>
+      <h1 class="hero-title fade-up">
+        Bright <span>Ceylon</span> Dairies
+      </h1>
+      <p class="hero-subtitle fade-up">
+        Karamea's Friendly Corner Store — Everything You Need, Right Here in Town
+      </p>
+      <div class="hero-actions fade-up">
+        <a href="#contact" class="btn btn-accent">Find Us</a>
+        <a href="#stock" class="btn btn-outline">What We Stock</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ─── WELCOME ─── -->
+  <section id="welcome">
+    <div class="container">
+      <div class="welcome-grid">
+        <div class="welcome-text fade-up">
+          <div class="section-label">Welcome to Our Dairy</div>
+          <h2 class="section-title">Karamea's Heartbeat Since Day One</h2>
+          <p>
+            Bright Ceylon Dairies has been Karamea's go-to store for essentials, fresh produce, and a friendly face for years. Run by Asanka and the team, we're proud to be the kind of place where you're never just a customer — you're a neighbour.
+          </p>
+          <p>
+            Nestled right in the heart of town, surrounded by the breathtaking Kahurangi National Park, we stock everything you need — whether you're a local heading home after work or an explorer passing through on the way to the Heaphy Track. Come in, grab what you need, and stay for a chat.
+          </p>
+          <div class="welcome-stats">
+            <div class="stat-item">
+              <span class="stat-value">7am</span>
+              <span class="stat-label">Open daily</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">8pm</span>
+              <span class="stat-label">Close daily</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">7</span>
+              <span class="stat-label">Days a week</span>
+            </div>
+          </div>
+        </div>
+        <div class="welcome-image-wrap fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?w=800&q=80"
+            alt="Inside Bright Ceylon Dairies convenience store Karamea"
+          />
+          <div class="welcome-badge">
+            Friendly service<br>every day of the week
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STOCK CATEGORIES ─── -->
+  <section id="stock">
+    <div class="container">
+      <div class="stock-header fade-up">
+        <div class="section-label">Well Stocked, Always</div>
+        <h2 class="section-title light">Everything You Need Under One Roof</h2>
+        <p style="color:rgba(255,255,255,0.65); max-width:560px; margin:1rem auto 0; font-size:1.05rem;">
+          From your morning milk and newspaper to a cold drink after a day on the trails — we've got you covered.
+        </p>
+      </div>
+      <div class="stock-grid">
+        <div class="stock-card fade-up">
+          <div class="stock-icon">🛒</div>
+          <h3>Groceries & Essentials</h3>
+          <p>Pantry staples, household basics, and everyday essentials — everything you'd head into town for.</p>
+        </div>
+        <div class="stock-card fade-up">
+          <div class="stock-icon">🥦</div>
+          <h3>Fresh Produce</h3>
+          <p>Locally sourced and seasonal fruit and vegetables. Fresh and ready for the week ahead.</p>
+        </div>
+        <div class="stock-card fade-up">
+          <div class="stock-icon">🥛</div>
+          <h3>Dairy & Chilled</h3>
+          <p>Full range of dairy — milk, butter, cheese, yoghurt, and chilled ready-to-eat options.</p>
+        </div>
+        <div class="stock-card fade-up">
+          <div class="stock-icon">🧃</div>
+          <h3>Cold Drinks & Ice Cream</h3>
+          <p>Soft drinks, juices, energy drinks, and a great selection of ice creams. Perfect for a hot Karamea afternoon.</p>
+        </div>
+        <div class="stock-card fade-up">
+          <div class="stock-icon">🍫</div>
+          <h3>Confectionery & Snacks</h3>
+          <p>Lollies, chocolates, chips, and a full snack range — treats for kids and adults alike.</p>
+        </div>
+        <div class="stock-card fade-up">
+          <div class="stock-icon">📰</div>
+          <h3>Newspapers & Lottery</h3>
+          <p>Your daily paper and the full range of Lotto tickets and scratchy cards. You never know — today could be your lucky day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─── -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header fade-up">
+        <div class="section-label">Our Store</div>
+        <h2 class="section-title">Come Say Hello</h2>
+        <p style="color:#666; max-width:500px; margin:0.75rem auto 0;">
+          A warm welcome every time. This is what Karamea community looks like.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1604754742629-3e5728249d73?w=800&q=80"
+            alt="Bright Ceylon Dairies convenience store Karamea West Coast"
+          />
+          <div class="gallery-item-overlay">
+            <span>Our Store, Karamea</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?w=800&q=80"
+            alt="Fresh produce and groceries at Bright Ceylon Dairies"
+          />
+          <div class="gallery-item-overlay">
+            <span>Fresh Produce Daily</span>
+          </div>
+        </div>
+        <div class="gallery-item fade-up">
+          <img
+            src="https://images.unsplash.com/photo-1553546895-531931aa1aa8?w=800&q=80"
+            alt="Chilled drinks and snacks at Bright Ceylon Dairies"
+          />
+          <div class="gallery-item-overlay">
+            <span>Chilled &amp; Ready to Go</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ─── -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header fade-up">
+        <div class="section-label">What People Are Saying</div>
+        <h2 class="section-title">Loved by Locals &amp; Visitors</h2>
+      </div>
+      <div class="reviews-rating-row fade-up">
+        <span class="reviews-stars">★★★★★</span>
+        <span class="reviews-score">4.6</span>
+        <span class="reviews-count">Google Reviews · Karamea</span>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card fade-up">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Absolute gem of a dairy. Asanka and the team always have a smile and a kind word. When you're living out here in Karamea, this place is a lifesaver — stocked with everything you actually need."</p>
+          <div class="review-author">
+            <div class="review-avatar">MH</div>
+            <div>
+              <div class="review-name">Mike H.</div>
+              <div class="review-meta">Local, Karamea</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#4285f4"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34a853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#fbbc05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#ea4335"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Stopped here on our way through to the Heaphy Track and couldn't believe how well-stocked it was for such a remote spot. Cold drinks, snacks, fresh bread — everything we needed. The owner was super friendly too!"</p>
+          <div class="review-author">
+            <div class="review-avatar">SL</div>
+            <div>
+              <div class="review-name">Sarah L.</div>
+              <div class="review-meta">Tramper, passing through</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#4285f4"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34a853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#fbbc05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#ea4335"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-stars">★★★★☆</div>
+          <p class="review-text">"Been coming here for years. The hours are great and they always seem to have what I need. It's the kind of local dairy you don't realise how much you'd miss until it's not there. Long may it continue!"</p>
+          <div class="review-author">
+            <div class="review-avatar">TW</div>
+            <div>
+              <div class="review-name">Tama W.</div>
+              <div class="review-meta">Regular customer, Karamea</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#4285f4"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34a853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#fbbc05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#ea4335"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT / FIND US ─── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="contact-info fade-up">
+          <div class="section-label">Find Us</div>
+          <h2>Come In &amp; Say Hello</h2>
+          <p>
+            We're right in the heart of Karamea and open every day of the week. Pop in, stock up, and enjoy the friendly face behind the counter.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon">📍</div>
+              <div class="contact-detail-content">
+                <strong>Address</strong>
+                <span>Karamea, West Coast, New Zealand</span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon">📞</div>
+              <div class="contact-detail-content">
+                <strong>Phone</strong>
+                <span><a href="tel:0211893800" style="color:rgba(255,255,255,0.65);">021 189 3800</a></span>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon">✉️</div>
+              <div class="contact-detail-content">
+                <strong>Email</strong>
+                <span><a href="mailto:brightdairiesltd@gmail.com" style="color:rgba(255,255,255,0.65);">brightdairiesltd@gmail.com</a></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hours-box">
+            <div class="hours-title">⏰ Opening Hours</div>
+            <div class="hours-row">
+              <strong>Monday – Friday</strong>
+              <span class="hours-open">7:00am – 8:00pm</span>
+            </div>
+            <div class="hours-row">
+              <strong>Saturday</strong>
+              <span class="hours-open">7:00am – 8:00pm</span>
+            </div>
+            <div class="hours-row">
+              <strong>Sunday</strong>
+              <span class="hours-open">7:00am – 8:00pm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-wrap fade-up">
+          <h3>Send Us a Message</h3>
+          <p>Got a question or a special request? We'll get back to you as soon as we can.</p>
+
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" name="firstName" placeholder="First Name" required />
+              </div>
+              <div class="form-group">
+                <input type="text" name="lastName" placeholder="Last Name" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Email Address" required />
+            </div>
+            <div class="form-group">
+              <select name="subject" required>
+                <option value="" disabled selected>Enquiry Type</option>
+                <option>General Enquiry</option>
+                <option>Stock / Product Enquiry</option>
+                <option>Opening Hours</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="Your message..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Bright <span>Ceylon</span> Dairies</div>
+        <div class="footer-tagline">Karamea's Friendly Corner Store · Open 7 Days</div>
+        <ul class="footer-links">
+          <li><a href="#welcome">About</a></li>
+          <li><a href="#stock">What We Stock</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="footer-divider"></div>
+        <div class="footer-copy">© 2025 Bright Ceylon Dairies Ltd · Karamea, West Coast, New Zealand</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JS ─── -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile menu
+    function toggleMenu() {
+      const links = document.getElementById('navLinks');
+      links.classList.toggle('open');
+    }
+
+    // Close menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    // Hero background zoom
+    const hero = document.getElementById('hero');
+    setTimeout(() => hero.classList.add('loaded'), 100);
+
+    // IntersectionObserver — fade-up + stagger on stock cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.closest('.stock-grid') || entry.target.closest('.reviews-grid') || entry.target.closest('.gallery-grid')
+            ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 100
+            : 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
